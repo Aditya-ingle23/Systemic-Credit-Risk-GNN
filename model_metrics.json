@@ -1,0 +1,109 @@
+{
+  "dataset_rows_raw": 32581,
+  "dataset_rows_cleaned": 32409,
+  "train_rows": 25927,
+  "test_rows": 6482,
+  "class_imbalance_scale_pos_weight": 3.572663139329806,
+  "best_params": {
+    "classifier__colsample_bytree": 0.8685239168468276,
+    "classifier__gamma": 1.182534743350856,
+    "classifier__learning_rate": 0.046373564957567656,
+    "classifier__max_depth": 6,
+    "classifier__min_child_weight": 4,
+    "classifier__n_estimators": 435,
+    "classifier__subsample": 0.9591480906216039
+  },
+  "cv_summary": {
+    "logistic_regression": {
+      "roc_auc": 0.8702172732054532,
+      "pr_auc": 0.7191765699134238,
+      "accuracy": 0.8123188199369193,
+      "precision": 0.5504124367547936,
+      "recall": 0.7754850088183421,
+      "f1": 0.6438157956858388
+    },
+    "xgboost_baseline": {
+      "roc_auc": 0.9470765243699957,
+      "pr_auc": 0.9014127902989181,
+      "accuracy": 0.9147604503036696,
+      "precision": 0.8120992214667074,
+      "recall": 0.7941798941798941,
+      "f1": 0.8029964314971819
+    }
+  },
+  "test_metrics": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.8059240975007713,
+      "precision": 0.5388726919339164,
+      "recall": 0.7820874471086037,
+      "f1": 0.6380897583429229,
+      "roc_auc": 0.8715641481560705,
+      "pr_auc": 0.7081974594210094,
+      "brier_score": 0.13937736717127783,
+      "confusion_matrix": [
+        [
+          4115,
+          949
+        ],
+        [
+          309,
+          1109
+        ]
+      ]
+    },
+    "xgboost_tuned_uncalibrated": {
+      "threshold": 0.5,
+      "accuracy": 0.9213205800678803,
+      "precision": 0.8233618233618234,
+      "recall": 0.8152327221438646,
+      "f1": 0.8192771084337349,
+      "roc_auc": 0.9545778770802836,
+      "pr_auc": 0.9141771906727436,
+      "brier_score": 0.06343646142039108,
+      "confusion_matrix": [
+        [
+          4816,
+          248
+        ],
+        [
+          262,
+          1156
+        ]
+      ]
+    },
+    "xgboost_tuned_calibrated": {
+      "threshold": 0.6338130155209073,
+      "accuracy": 0.9392162912681271,
+      "precision": 0.9587813620071685,
+      "recall": 0.7545839210155149,
+      "f1": 0.8445146014206788,
+      "roc_auc": 0.9541304309075149,
+      "pr_auc": 0.913370271410414,
+      "brier_score": 0.051213381125056454,
+      "confusion_matrix": [
+        [
+          5018,
+          46
+        ],
+        [
+          348,
+          1070
+        ]
+      ]
+    }
+  },
+  "global_shap_importance": {
+    "person_income": 0.8873340487480164,
+    "person_home_ownership": 0.8452347001293674,
+    "loan_intent": 0.8143836790695786,
+    "loan_grade": 0.8088501309975982,
+    "loan_percent_income": 0.8019102811813354,
+    "loan_int_rate": 0.6127890348434448,
+    "loan_amnt": 0.17467248439788818,
+    "person_emp_length": 0.13666932284832,
+    "person_age": 0.10605251044034958,
+    "cb_person_cred_hist_length": 0.0296355951577425,
+    "cb_person_default_on_file": 0.014940662309527397
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "split_sizes": {
+    "train": 22686,
+    "val": 4862,
+    "test": 4861,
+    "test_default_rate": 0.1339230610985394
+  },
+  "models": [
+    {
+      "model": "Logistic Regression",
+      "threshold": 0.5343534744707532,
+      "roc_auc": 0.8679130590248513,
+      "pr_auc": 0.6199262165997892,
+      "f1_score": 0.5456608054452637,
+      "precision": 0.43255395683453235,
+      "recall": 0.738863287250384,
+      "accuracy": 0.8352190907220737,
+      "recall_at_5pct_fpr": 0.5637480798771122,
+      "confusion_matrix": [
+        [
+          3579,
+          631
+        ],
+        [
+          170,
+          481
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.4710329439663072,
+      "roc_auc": 0.9248647248340759,
+      "pr_auc": 0.8345082222682261,
+      "f1_score": 0.768480909829407,
+      "precision": 0.8155172413793104,
+      "recall": 0.7265745007680492,
+      "accuracy": 0.9413700884591648,
+      "recall_at_5pct_fpr": 0.7572964669738863,
+      "confusion_matrix": [
+        [
+          4103,
+          107
+        ],
+        [
+          178,
+          473
+        ]
+      ]
+    },
+    {
+      "model": "Calibrated XGBoost (Tabular)",
+      "threshold": 0.3511642577796864,
+      "roc_auc": 0.948323609575621,
+      "pr_auc": 0.8666452732642569,
+      "f1_score": 0.7804499612102405,
+      "precision": 0.7884012539184952,
+      "recall": 0.7726574500768049,
+      "accuracy": 0.94178152643489,
+      "recall_at_5pct_fpr": 0.7910906298003072,
+      "confusion_matrix": [
+        [
+          4075,
+          135
+        ],
+        [
+          148,
+          503
+        ]
+      ]
+    },
+    {
+      "model": "Temporal HeteroGNN",
+      "threshold": 0.622999370098114,
+      "roc_auc": 0.9594973565244042,
+      "pr_auc": 0.8661604708606353,
+      "f1_score": 0.756046993780235,
+      "precision": 0.6871859296482412,
+      "recall": 0.8402457757296466,
+      "accuracy": 0.9273811972845094,
+      "recall_at_5pct_fpr": 0.8294930875576036,
+      "confusion_matrix": [
+        [
+          3961,
+          249
+        ],
+        [
+          104,
+          547
+        ]
+      ]
+    },
+    {
+      "model": "Hybrid (XGBoost + HeteroGNN)",
+      "threshold": 0.4500741530211868,
+      "roc_auc": 0.97027412604763,
+      "pr_auc": 0.9041670425601275,
+      "f1_score": 0.7949101796407185,
+      "precision": 0.7751824817518248,
+      "recall": 0.815668202764977,
+      "accuracy": 0.9436329973256532,
+      "recall_at_5pct_fpr": 0.8448540706605223,
+      "confusion_matrix": [
+        [
+          4056,
+          154
+        ],
+        [
+          120,
+          531
+        ]
+      ]
+    }
+  ],
+  "contagion_detection_analysis": {
+    "defaulters_missed_by_tabular_xgb": 148,
+    "defaulters_missed_by_xgb_but_caught_by_gnn": 76,
+    "recovery_rate_on_xgb_misses": 0.5135135135135135,
+    "top_10_contagion_wins": [
+      {
+        "borrower_id": 22354,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0687,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.9228,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.8541,
+        "person_age": 34,
+        "person_income": 28800.0,
+        "loan_amnt": 7200.0,
+        "loan_grade": "B",
+        "loan_intent": "EDUCATION",
+        "defaulted_guarantors": 5,
+        "defaulted_device_peers": 9,
+        "defaulted_b2b_peers": 0,
+        "total_connected_borrowers": 15
+      },
+      {
+        "borrower_id": 24512,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0397,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.868,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.8283,
+        "person_age": 27,
+        "person_income": 58650.0,
+        "loan_amnt": 4000.0,
+        "loan_grade": "A",
+        "loan_intent": "MEDICAL",
+        "defaulted_guarantors": 1,
+        "defaulted_device_peers": 8,
+        "defaulted_b2b_peers": 1,
+        "total_connected_borrowers": 12
+      },
+      {
+        "borrower_id": 25230,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0378,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.8574,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.8196,
+        "person_age": 27,
+        "person_income": 28800.0,
+        "loan_amnt": 3000.0,
+        "loan_grade": "A",
+        "loan_intent": "EDUCATION",
+        "defaulted_guarantors": 3,
+        "defaulted_device_peers": 9,
+        "defaulted_b2b_peers": 1,
+        "total_connected_borrowers": 21
+      },
+      {
+        "borrower_id": 1773,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0412,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.8586,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.8174,
+        "person_age": 26,
+        "person_income": 20004.0,
+        "loan_amnt": 2000.0,
+        "loan_grade": "A",
+        "loan_intent": "EDUCATION",
+        "defaulted_guarantors": 2,
+        "defaulted_device_peers": 6,
+        "defaulted_b2b_peers": 0,
+        "total_connected_borrowers": 11
+      },
+      {
+        "borrower_id": 283,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0929,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.9021,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.8092,
+        "person_age": 25,
+        "person_income": 74800.0,
+        "loan_amnt": 25000.0,
+        "loan_grade": "B",
+        "loan_intent": "MEDICAL",
+        "defaulted_guarantors": 2,
+        "defaulted_device_peers": 7,
+        "defaulted_b2b_peers": 2,
+        "total_connected_borrowers": 14
+      },
+      {
+        "borrower_id": 31492,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0209,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.8069,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.786,
+        "person_age": 39,
+        "person_income": 108000.0,
+        "loan_amnt": 12000.0,
+        "loan_grade": "A",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "defaulted_guarantors": 1,
+        "defaulted_device_peers": 5,
+        "defaulted_b2b_peers": 0,
+        "total_connected_borrowers": 8
+      },
+      {
+        "borrower_id": 3457,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0974,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.875,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.7776,
+        "person_age": 26,
+        "person_income": 69000.0,
+        "loan_amnt": 10800.0,
+        "loan_grade": "A",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "defaulted_guarantors": 1,
+        "defaulted_device_peers": 0,
+        "defaulted_b2b_peers": 0,
+        "total_connected_borrowers": 5
+      },
+      {
+        "borrower_id": 511,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.132,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.9065,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.7745,
+        "person_age": 25,
+        "person_income": 77650.0,
+        "loan_amnt": 22000.0,
+        "loan_grade": "B",
+        "loan_intent": "PERSONAL",
+        "defaulted_guarantors": 2,
+        "defaulted_device_peers": 8,
+        "defaulted_b2b_peers": 2,
+        "total_connected_borrowers": 14
+      },
+      {
+        "borrower_id": 1056,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0302,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.801,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.7708,
+        "person_age": 23,
+        "person_income": 87550.0,
+        "loan_amnt": 18000.0,
+        "loan_grade": "A",
+        "loan_intent": "MEDICAL",
+        "defaulted_guarantors": 2,
+        "defaulted_device_peers": 9,
+        "defaulted_b2b_peers": 1,
+        "total_connected_borrowers": 12
+      },
+      {
+        "borrower_id": 11573,
+        "actual_loan_status": 1,
+        "xgb_prob": 0.0628,
+        "xgb_threshold": 0.3512,
+        "gnn_prob": 0.8287,
+        "gnn_threshold": 0.623,
+        "prob_lift": 0.766,
+        "person_age": 22,
+        "person_income": 62496.0,
+        "loan_amnt": 10000.0,
+        "loan_grade": "B",
+        "loan_intent": "PERSONAL",
+        "defaulted_guarantors": 0,
+        "defaulted_device_peers": 8,
+        "defaulted_b2b_peers": 2,
+        "total_connected_borrowers": 13
+      }
+    ]
+  }
+}

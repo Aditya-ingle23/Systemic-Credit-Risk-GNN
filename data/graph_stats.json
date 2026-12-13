@@ -1,0 +1,138 @@
+{
+  "total_nodes": 92725,
+  "node_counts": {
+    "borrower": 32409,
+    "merchant": 360,
+    "device": 27547,
+    "account": 32409
+  },
+  "node_feature_dims": {
+    "borrower": 26,
+    "merchant": 9,
+    "device": 5,
+    "account": 4
+  },
+  "total_primary_edges": 142370,
+  "total_edges_with_reverse": 284740,
+  "edge_stats": {
+    "(borrower, transacts_with, merchant)": {
+      "count": 43752,
+      "src_degree": {
+        "min": 1.0,
+        "median": 1.0,
+        "mean": 1.3499953716560216,
+        "p95": 2.0,
+        "max": 2.0
+      },
+      "dst_degree": {
+        "min": 58.0,
+        "median": 120.0,
+        "mean": 121.53333333333333,
+        "p95": 174.10000000000002,
+        "max": 235.0
+      },
+      "time_min": 0.4211045503616333,
+      "time_max": 365.0
+    },
+    "(borrower, shares_device, device)": {
+      "count": 33701,
+      "src_degree": {
+        "min": 1.0,
+        "median": 1.0,
+        "mean": 1.0398654694683576,
+        "p95": 1.0,
+        "max": 2.0
+      },
+      "dst_degree": {
+        "min": 0.0,
+        "median": 1.0,
+        "mean": 1.2234000072603188,
+        "p95": 1.0,
+        "max": 17.0
+      },
+      "time_min": 0.0,
+      "time_max": 365.0
+    },
+    "(borrower, guarantees, borrower)": {
+      "count": 14621,
+      "src_degree": {
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.4511401154000432,
+        "p95": 2.0,
+        "max": 5.0
+      },
+      "dst_degree": {
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.4511401154000432,
+        "p95": 2.0,
+        "max": 5.0
+      },
+      "time_min": 1.909999966621399,
+      "time_max": 364.989990234375
+    },
+    "(borrower, owns, account)": {
+      "count": 32409,
+      "src_degree": {
+        "min": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "dst_degree": {
+        "min": 1.0,
+        "median": 1.0,
+        "mean": 1.0,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "time_min": 0.0,
+      "time_max": 364.989990234375
+    },
+    "(account, transfers_to, account)": {
+      "count": 17887,
+      "src_degree": {
+        "min": 0.0,
+        "median": 1.0,
+        "mean": 0.5519145916257829,
+        "p95": 1.0,
+        "max": 1.0
+      },
+      "dst_degree": {
+        "min": 0.0,
+        "median": 0.0,
+        "mean": 0.5519145916257829,
+        "p95": 2.0,
+        "max": 5.0
+      },
+      "time_min": 9.37181282043457,
+      "time_max": 365.0
+    }
+  },
+  "borrower_default_rate": 0.2187046807985436,
+  "shared_device_hubs": 1268,
+  "contagion_projection": {
+    "edges": 38664,
+    "degree_summary": {
+      "min": 0.0,
+      "median": 2.0,
+      "mean": 2.3860039710998535,
+      "p95": 5.0,
+      "max": 25.0
+    },
+    "connected_components": 2767,
+    "non_trivial_clusters_size_ge_2": 515,
+    "largest_cluster_size": 28880,
+    "default_enriched_clusters_ge_2_defaulters": 40,
+    "high_risk_clusters_ge_50pct_default": 39,
+    "default_edge_homophily": 0.2084885164494103,
+    "conditional_contagion_rate": 0.6029620764455083
+  },
+  "temporal_splits": {
+    "train_nodes": 22686,
+    "val_nodes": 4862,
+    "test_nodes": 4861
+  }
+}
